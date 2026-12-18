@@ -1,0 +1,1080 @@
+/* =========================================================
+   MEMENTO — GOTHIC REVIVAL
+   Visual direction: Victorian Engraving / Gothic Architecture
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   01. LOCAL FONTS
+   --------------------------------------------------------- */
+
+@font-face {
+    font-family: "Cinzel";
+    src: url("../assets/fonts/Cinzel/Cinzel-VariableFont_wght.ttf")
+        format("truetype");
+    font-weight: 400 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../assets/fonts/Vazirmatn/Vazirmatn-VariableFont_wght.ttf")
+        format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ---------------------------------------------------------
+   02. DESIGN TOKENS
+   --------------------------------------------------------- */
+
+:root {
+    color-scheme: dark;
+
+    --obsidian: #09090b;
+    --black: #101013;
+    --charcoal: #19191d;
+    --iron: #29292e;
+    --iron-light: #39393f;
+    --ash: #77757a;
+    --silver-dark: #969197;
+    --silver: #b9b5b1;
+    --ivory: #e5e0da;
+    --bone: #f4f0e9;
+    --white: #ffffff;
+
+    --blood: #8e2636;
+    --blood-light: #b13a4a;
+    --old-gold: #a58a61;
+
+    --background: var(--obsidian);
+    --surface: #151518;
+    --surface-raised: #1d1d21;
+    --surface-deep: #101013;
+
+    --text-primary: var(--bone);
+    --text-secondary: #aaa5a2;
+    --text-muted: #777277;
+
+    --border: rgba(210, 204, 198, 0.18);
+    --border-strong: rgba(210, 204, 198, 0.34);
+    --border-dark: rgba(0, 0, 0, 0.8);
+
+    --shadow-deep:
+        0 24px 60px rgba(0, 0, 0, 0.58), 0 5px 16px rgba(0, 0, 0, 0.45);
+
+    --shadow-inset:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.7);
+
+    --transition: 220ms ease;
+}
+
+/* ---------------------------------------------------------
+   03. RESET & BASE
+   --------------------------------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    direction: rtl;
+    font-family: "Vazirmatn", sans-serif;
+    color: var(--text-primary);
+
+    background-color: var(--background);
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(9, 9, 11, 0.78),
+            rgba(9, 9, 11, 0.45) 50%,
+            rgba(9, 9, 11, 0.78)
+        ),
+        linear-gradient(180deg, rgba(9, 9, 11, 0.18), rgba(9, 9, 11, 0.82)),
+        url("../assets/images/bg-desktop-dark.jpg");
+
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+    position: relative;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 1px solid var(--silver);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--blood);
+    color: var(--bone);
+}
+
+/* ---------------------------------------------------------
+   04. PAGE DECORATION
+   --------------------------------------------------------- */
+
+.page-decoration {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.page-decoration::before,
+.page-decoration::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(185, 181, 177, 0.35),
+        rgba(185, 181, 177, 0.08),
+        transparent
+    );
+}
+
+.page-decoration::before {
+    right: 4.5%;
+}
+
+.page-decoration::after {
+    left: 4.5%;
+}
+
+.ornament {
+    position: absolute;
+    pointer-events: none;
+}
+
+.ornament-top {
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(460px, 70%);
+    height: 36px;
+    opacity: 0.38;
+}
+
+.ornament-top::before {
+    content: "✦ ─────────────── ❖ ─────────────── ✦";
+    display: block;
+    text-align: center;
+    color: var(--silver);
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 5px;
+}
+
+/* ---------------------------------------------------------
+   05. MAIN LAYOUT
+   --------------------------------------------------------- */
+
+.app-shell {
+    position: relative;
+    z-index: 1;
+
+    width: min(760px, calc(100% - 80px));
+    margin: 100px auto 70px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* ---------------------------------------------------------
+   06. SHARED CARD STRUCTURE
+   --------------------------------------------------------- */
+
+.card {
+    position: relative;
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 255, 255, 0.035),
+            transparent 35%,
+            rgba(0, 0, 0, 0.2)
+        ),
+        var(--surface);
+
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-deep), var(--shadow-inset);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(185, 181, 177, 0.09);
+    pointer-events: none;
+}
+
+.card::after {
+    content: "";
+    position: absolute;
+    top: -1px;
+    right: 18px;
+    width: 65px;
+    height: 1px;
+    background: var(--silver-dark);
+    opacity: 0.65;
+}
+
+/* ---------------------------------------------------------
+   07. HEADER
+   --------------------------------------------------------- */
+
+.app-header {
+    min-height: 150px;
+    padding: 30px 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 55%),
+        linear-gradient(90deg, #111114, #202024 50%, #111114);
+
+    border-top: 2px solid var(--silver-dark);
+    border-bottom: 2px solid var(--iron-light);
+}
+
+.app-header::before {
+    inset: 8px;
+    border: 1px solid rgba(185, 181, 177, 0.22);
+}
+
+.app-header::after {
+    content: "◆";
+    top: auto;
+    bottom: -9px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 20px;
+    height: 16px;
+    background: var(--surface);
+    color: var(--silver);
+    text-align: center;
+    line-height: 16px;
+    opacity: 1;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+}
+
+.brand-symbol {
+    color: var(--silver);
+    font-family: "Cinzel", serif;
+    font-size: 30px;
+    line-height: 1;
+    text-shadow: 0 0 18px rgba(185, 181, 177, 0.2);
+}
+
+.brand-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.brand h1 {
+    font-family: "Cinzel", serif;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    line-height: 1.2;
+    color: var(--bone);
+
+    text-shadow:
+        0 2px 0 #000,
+        0 0 24px rgba(185, 181, 177, 0.13);
+}
+
+.brand-subtitle {
+    font-family: "Cinzel", serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: var(--ash);
+    text-transform: uppercase;
+}
+
+/* ---------------------------------------------------------
+   08. THEME SWITCHER
+   --------------------------------------------------------- */
+
+.theme-switcher {
+    position: absolute;
+    top: 22px;
+    left: 24px;
+
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    background: linear-gradient(145deg, #29292e, #111114);
+    border: 1px solid var(--border-strong);
+    color: var(--silver);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.45),
+        var(--shadow-inset);
+
+    transition: var(--transition);
+}
+
+.theme-switcher:hover {
+    color: var(--bone);
+    border-color: var(--silver);
+    transform: translateY(-2px);
+}
+
+.theme-switcher img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+/* ---------------------------------------------------------
+   09. INTRO SECTION
+   --------------------------------------------------------- */
+
+.intro-section {
+    position: relative;
+    padding: 10px 24px 0;
+    text-align: center;
+}
+
+.section-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+
+    color: var(--old-gold);
+    font-family: "Cinzel", serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.section-eyebrow::before,
+.section-eyebrow::after {
+    content: "";
+    width: 48px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--old-gold));
+}
+
+.section-eyebrow::after {
+    transform: rotate(180deg);
+}
+
+.intro-section h2 {
+    margin-top: 13px;
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--bone);
+    letter-spacing: -0.5px;
+}
+
+.intro-section p {
+    margin-top: 9px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.section-divider {
+    width: 100%;
+    height: 18px;
+    margin-top: 22px;
+    position: relative;
+}
+
+.section-divider::before {
+    content: "◆ ─────────────────── ❖ ─────────────────── ◆";
+    position: absolute;
+    inset: 0;
+    color: var(--silver-dark);
+    font-family: "Cinzel", serif;
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-align: center;
+    opacity: 0.55;
+}
+
+/* ---------------------------------------------------------
+   10. ADD TASK CARD
+   --------------------------------------------------------- */
+
+.add {
+    min-height: 88px;
+    padding: 20px 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025),
+            transparent 30%,
+            rgba(255, 255, 255, 0.025)
+        ),
+        #17171b;
+
+    border-right: 3px solid var(--silver-dark);
+}
+
+.add::before {
+    inset: 4px;
+    border: 1px solid rgba(185, 181, 177, 0.13);
+}
+
+.cb-container {
+    flex-shrink: 0;
+}
+
+#add-btn {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid var(--silver-dark);
+    border-radius: 0;
+
+    background: linear-gradient(145deg, #38383e, #17171b);
+
+    color: var(--bone);
+    font-size: 22px;
+    line-height: 1;
+
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.45),
+        inset 0 1px rgba(255, 255, 255, 0.1);
+
+    transition: var(--transition);
+}
+
+#add-btn:hover {
+    background: var(--blood);
+    border-color: var(--blood-light);
+    transform: translateY(-2px);
+}
+
+.txt-container {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.txt-container label {
+    color: var(--silver);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.txt-input {
+    width: 100%;
+    min-height: 30px;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+    color: var(--bone);
+
+    font-size: 14px;
+    font-family: "Vazirmatn", sans-serif;
+}
+
+.txt-input::placeholder {
+    color: #777277;
+    opacity: 1;
+}
+
+.txt-input:focus {
+    outline: none;
+}
+
+.input-decoration {
+    position: absolute;
+    bottom: 0;
+    right: 24px;
+    left: 24px;
+    height: 1px;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(185, 181, 177, 0.38),
+        transparent
+    );
+}
+
+/* ---------------------------------------------------------
+   11. TODO SECTION
+   --------------------------------------------------------- */
+
+.todo-section {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.todo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+}
+
+.todo-heading .section-eyebrow {
+    justify-content: flex-start;
+}
+
+.todo-heading .section-eyebrow::before {
+    display: none;
+}
+
+.todo-heading h3 {
+    margin-top: 6px;
+    color: var(--ivory);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.heading-decoration {
+    color: var(--silver-dark);
+    font-family: "Cinzel", serif;
+    font-size: 26px;
+    opacity: 0.7;
+}
+
+.todos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.todos li {
+    min-height: 66px;
+    padding: 15px 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.025),
+            transparent 50%,
+            rgba(0, 0, 0, 0.14)
+        ),
+        var(--surface-raised);
+
+    border: 1px solid rgba(185, 181, 177, 0.17);
+    border-right: 2px solid #55535a;
+
+    box-shadow:
+        0 5px 14px rgba(0, 0, 0, 0.28),
+        inset 0 1px rgba(255, 255, 255, 0.035);
+
+    transition: var(--transition);
+}
+
+.todos li::before {
+    inset: 3px;
+    border: 1px solid rgba(185, 181, 177, 0.07);
+}
+
+.todos li:hover {
+    border-color: rgba(185, 181, 177, 0.42);
+    border-right-color: var(--silver);
+    transform: translateX(-3px);
+}
+
+/* ---------------------------------------------------------
+   12. CUSTOM CHECKBOX
+   --------------------------------------------------------- */
+
+.cb-input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.check {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid #77747b;
+    background: linear-gradient(145deg, #29292e, #111114);
+
+    transition: var(--transition);
+}
+
+.check img {
+    width: 12px;
+    height: 12px;
+    object-fit: contain;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.cb-input:checked + .check {
+    background: var(--blood);
+    border-color: var(--blood-light);
+}
+
+.cb-input:checked + .check img {
+    opacity: 1;
+}
+
+.cb-input:focus-visible + .check {
+    outline: 1px solid var(--bone);
+    outline-offset: 4px;
+}
+
+.item {
+    flex: 1;
+    min-width: 0;
+
+    color: var(--ivory);
+    font-size: 14px;
+    line-height: 1.8;
+
+    transition: var(--transition);
+}
+
+.cb-input:checked ~ .item {
+    color: var(--text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--blood-light);
+    text-decoration-thickness: 1px;
+}
+
+/* ---------------------------------------------------------
+   13. DELETE BUTTON
+   --------------------------------------------------------- */
+
+.clear {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid transparent;
+    background: transparent;
+
+    opacity: 0.45;
+    transition: var(--transition);
+}
+
+.clear img {
+    width: 13px;
+    height: 13px;
+    object-fit: contain;
+}
+
+.todos li:hover .clear {
+    opacity: 0.85;
+}
+
+.clear:hover {
+    background: rgba(142, 38, 54, 0.16);
+    border-color: rgba(177, 58, 74, 0.45);
+    opacity: 1;
+}
+
+/* ---------------------------------------------------------
+   14. STATISTICS & FILTERS
+   --------------------------------------------------------- */
+
+.stat {
+    min-height: 75px;
+    padding: 18px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.025), transparent),
+        #141417;
+
+    border-top: 1px solid var(--border-strong);
+}
+
+.stat::before {
+    inset: 4px;
+}
+
+#items-left {
+    flex-shrink: 0;
+    color: var(--silver);
+    font-size: 11px;
+}
+
+.filter {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.filter button {
+    padding: 7px 12px;
+
+    border: 1px solid transparent;
+    background: transparent;
+
+    color: var(--text-muted);
+    font-size: 11px;
+    transition: var(--transition);
+}
+
+.filter button:hover {
+    color: var(--bone);
+    border-color: var(--border);
+}
+
+.filter button.active,
+.filter button:focus {
+    color: var(--bone);
+    border-color: var(--border-strong);
+    background: rgba(185, 181, 177, 0.07);
+}
+
+#clear-completed {
+    color: var(--blood-light);
+}
+
+#clear-completed:hover {
+    color: #e16b79;
+    border-color: rgba(177, 58, 74, 0.4);
+}
+
+/* ---------------------------------------------------------
+   15. FOOTER
+   --------------------------------------------------------- */
+
+.app-footer {
+    padding: 8px 10px 0;
+    text-align: center;
+    color: var(--text-muted);
+}
+
+.footer-ornament {
+    margin-bottom: 17px;
+    color: var(--silver-dark);
+    font-family: "Cinzel", serif;
+    font-size: 11px;
+    letter-spacing: 6px;
+    opacity: 0.65;
+}
+
+.footer-motto {
+    font-family: "Cinzel", serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--silver-dark);
+}
+
+.drag-hint {
+    margin-top: 12px;
+    font-size: 10px;
+    color: #69656b;
+}
+
+/* ---------------------------------------------------------
+   16. INTERACTION STATES
+   --------------------------------------------------------- */
+
+button:active {
+    transform: translateY(1px);
+}
+
+.todos li.dragging {
+    opacity: 0.45;
+}
+
+.todos li.drag-over {
+    border-color: var(--silver);
+    background-color: #29292e;
+}
+
+/* ---------------------------------------------------------
+   17. LIGHT THEME
+   --------------------------------------------------------- */
+
+body.light,
+body.light-theme,
+body[data-theme="light"] {
+    color-scheme: light;
+
+    --background: #d6d1ca;
+    --surface: #e7e2db;
+    --surface-raised: #f0ece5;
+    --surface-deep: #d8d2ca;
+
+    --text-primary: #171619;
+    --text-secondary: #555158;
+    --text-muted: #777178;
+
+    --border: rgba(35, 33, 36, 0.2);
+    --border-strong: rgba(35, 33, 36, 0.38);
+    --border-dark: rgba(0, 0, 0, 0.25);
+
+    --silver: #454249;
+    --silver-dark: #777178;
+    --ivory: #242226;
+    --bone: #171619;
+    --ash: #625e65;
+
+    background-color: var(--background);
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(218, 213, 206, 0.75),
+            rgba(218, 213, 206, 0.45) 50%,
+            rgba(218, 213, 206, 0.75)
+        ),
+        linear-gradient(
+            180deg,
+            rgba(218, 213, 206, 0.2),
+            rgba(218, 213, 206, 0.72)
+        ),
+        url("../assets/images/bg-desktop-light.jpg");
+}
+
+body.light .card,
+body.light-theme .card,
+body[data-theme="light"] .card {
+    background-color: var(--surface);
+}
+
+body.light .app-header,
+body.light-theme .app-header,
+body[data-theme="light"] .app-header {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent),
+        linear-gradient(90deg, #d2ccc4, #eee9e1 50%, #d2ccc4);
+}
+
+body.light .brand h1,
+body.light-theme .brand h1,
+body[data-theme="light"] .brand h1 {
+    color: #211f23;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+body.light .add,
+body.light-theme .add,
+body[data-theme="light"] .add {
+    background-color: #e5dfd7;
+}
+
+body.light .txt-input,
+body.light-theme .txt-input,
+body[data-theme="light"] .txt-input {
+    color: #211f23;
+}
+
+body.light .todos li,
+body.light-theme .todos li,
+body[data-theme="light"] .todos li {
+    background-color: #eae5dd;
+}
+
+body.light .item,
+body.light-theme .item,
+body[data-theme="light"] .item {
+    color: #27242a;
+}
+
+body.light .stat,
+body.light-theme .stat,
+body[data-theme="light"] .stat {
+    background-color: #d9d3cb;
+}
+
+body.light .theme-switcher,
+body.light-theme .theme-switcher,
+body[data-theme="light"] .theme-switcher {
+    background: linear-gradient(145deg, #eee9e1, #d2ccc4);
+    color: #29262d;
+}
+
+/* ---------------------------------------------------------
+   18. SCROLLBAR
+   --------------------------------------------------------- */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #101013;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #454249;
+    border: 2px solid #101013;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777178;
+}
+
+/* ---------------------------------------------------------
+   19. REDUCED MOTION
+   --------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* =========================================================
+   UI FIXES — THEME SWITCHER & CLEAR COMPLETED
+   ========================================================= */
+
+/* Theme switcher: خارج از قاب هدر، گوشه بالا سمت چپ */
+.theme-switcher {
+    position: fixed;
+    top: 38px;
+    left: 42px;
+    z-index: 100;
+
+    width: 46px;
+    height: 46px;
+
+    background: #29292e;
+    border: 1px solid #969197;
+    border-radius: 2px;
+
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    display: grid;
+    place-items: center;
+
+    transition:
+        background 220ms ease,
+        border-color 220ms ease,
+        transform 220ms ease;
+}
+
+.theme-switcher:hover {
+    background: #414047;
+    border-color: #e5e0da;
+    transform: scale(1.07);
+}
+
+.theme-switcher img {
+    width: 19px;
+    height: 19px;
+    object-fit: contain;
+}
+
+/* Theme switcher in light mode */
+body.light .theme-switcher,
+body.light-theme .theme-switcher,
+body[data-theme="light"] .theme-switcher {
+    background: #e5e0da;
+    border-color: #777178;
+    box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+body.light .theme-switcher:hover,
+body.light-theme .theme-switcher:hover,
+body[data-theme="light"] .theme-switcher:hover {
+    background: #ffffff;
+    border-color: #29262d;
+}
+
+/* Clear completed: بدون بک‌گراند و بدون قاب */
+#clear-completed {
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+
+    color: #b13a4a;
+
+    transition:
+        color 200ms ease,
+        transform 200ms ease,
+        text-shadow 200ms ease;
+}
+
+#clear-completed:hover {
+    background: transparent;
+    border-color: transparent;
+
+    color: #e45a6b;
+    transform: scale(1.07);
+
+    text-shadow: 0 0 10px rgba(228, 90, 107, 0.3);
+}

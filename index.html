@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <meta
+            name="description"
+            content="MEMENTO — دفتر شخصی ثبت وظایف؛ زمان می‌گذرد، آنچه انجام می‌دهی باقی می‌ماند."
+        />
+        <meta name="theme-color" content="#111014" />
+        <meta name="color-scheme" content="dark light" />
+
+        <title>MEMENTO — The Chronicle of Time</title>
+
+        <link
+            rel="icon"
+            type="image/png"
+            sizes="32x32"
+            href="./assets/images/favicon-32x32.png"
+        />
+
+        <!-- Font connections -->
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+        <!-- Typography -->
+        <link
+            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+
+        <!-- Main stylesheet -->
+        <link rel="stylesheet" href="/css/styles.css" />
+
+        <!-- Preload essential icon -->
+        <link
+            rel="preload"
+            href="./assets/images/icon-check.svg"
+            as="image"
+            type="image/svg+xml"
+        />
+    </head>
+
+    <body>
+        <div class="page-decoration" aria-hidden="true">
+            <span class="ornament ornament-top">✦</span>
+        </div>
+
+        <main class="app-shell">
+            <!-- HEADER -->
+            <header class="card app-header">
+                <div class="brand">
+                    <span class="brand-symbol">✦</span>
+
+                    <div class="brand-content">
+                        <h1>MEMENTO</h1>
+                        <span class="brand-subtitle">
+                            THE CHRONICLE OF TIME
+                        </span>
+                    </div>
+
+                    <span class="brand-symbol">✦</span>
+                </div>
+
+                <button
+                    id="theme-switcher"
+                    class="theme-switcher"
+                    type="button"
+                    aria-label="Change color theme"
+                >
+                    <img
+                        src="./assets/images/icon-sun.svg"
+                        alt="Change color theme"
+                    />
+                </button>
+            </header>
+
+            <!-- INTRODUCTION -->
+            <section class="intro-section">
+                <span class="section-eyebrow">
+                    ✧ YOUR PERSONAL CHRONICLE ✧
+                </span>
+
+                <h2>دفتر وظایف</h2>
+
+                <p>زمان می‌گذرد؛ آنچه انجام می‌دهی باقی می‌ماند.</p>
+
+                <div class="section-divider">
+                    <span>◆</span>
+                </div>
+            </section>
+
+            <!-- ADD TODO -->
+            <section class="card add">
+                <div class="cb-container">
+                    <button
+                        id="add-btn"
+                        type="button"
+                        aria-label="Add new task"
+                    >
+                        +
+                    </button>
+                </div>
+
+                <div class="txt-container">
+                    <label for="addt">افزودن وظیفه</label>
+
+                    <input
+                        type="text"
+                        class="txt-input"
+                        placeholder="وظیفه جدیدی به دفتر خود اضافه کنید..."
+                        spellcheck="false"
+                        autocomplete="off"
+                        id="addt"
+                        dir="rtl"
+                    />
+                </div>
+
+                <span class="input-decoration" aria-hidden="true">✧</span>
+            </section>
+
+            <!-- TODO LIST -->
+            <section class="todo-section">
+                <div class="todo-heading">
+                    <div>
+                        <span class="section-eyebrow">YOUR RECORDS</span>
+                        <h3>فهرست وظایف</h3>
+                    </div>
+
+                    <span class="heading-decoration">✦</span>
+                </div>
+
+                <ul class="todos">
+                    <li class="card" draggable="true">
+                        <div class="cb-container">
+                            <input type="checkbox" class="cb-input" />
+                            <span class="check"></span>
+                        </div>
+
+                        <p class="item">یادگیری جاوااسکریپت</p>
+
+                        <button
+                            class="clear"
+                            type="button"
+                            aria-label="Delete task"
+                        >
+                            <img
+                                src="./assets/images/icon-cross.svg"
+                                alt="Delete"
+                            />
+                        </button>
+                    </li>
+
+                    <li class="card">
+                        <div class="cb-container">
+                            <input type="checkbox" class="cb-input" />
+                            <span class="check"></span>
+                        </div>
+
+                        <p class="item">یادگیری Node.js</p>
+
+                        <button
+                            class="clear"
+                            type="button"
+                            aria-label="Delete task"
+                        >
+                            <img
+                                src="./assets/images/icon-cross.svg"
+                                alt="Delete"
+                            />
+                        </button>
+                    </li>
+                </ul>
+            </section>
+
+            <!-- STATISTICS AND FILTERS -->
+            <section class="card stat">
+                <p class="corner">
+                    <span id="items-left">0</span>
+                    مورد باقی مانده
+                </p>
+
+                <div class="filter">
+                    <button id="all" class="on" type="button">همه</button>
+
+                    <button id="active" type="button">فعال</button>
+
+                    <button id="completed" type="button">تکمیل</button>
+                </div>
+
+                <div class="corner">
+                    <button id="clear-completed" type="button">
+                        حذف تکمیل‌شده‌ها
+                    </button>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="app-footer">
+                <div class="footer-ornament">
+                    <span>✦</span>
+                    <span>✧</span>
+                    <span>✦</span>
+                </div>
+
+                <p>زمان خود را با دقت مدیریت کنید.</p>
+
+                <span class="footer-motto"> MEMENTO MORI </span>
+
+                <p class="drag-hint">
+                    برای مرتب‌سازی وظایف، آن‌ها را بکشید و رها کنید.
+                </p>
+            </footer>
+        </main>
+
+        <script src="./js/scripts.js"></script>
+    </body>
+</html>
